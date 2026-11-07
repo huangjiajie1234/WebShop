@@ -15,9 +15,9 @@ import {
 export default function Header({ session }: { session: Session | null }) {
   return (
     <header className="border-b border-neutral-200 bg-white">
-      <div className="container mx-auto px-4 py-4">
+      <div className="max-w-4xl mx-auto px-6 py-5">
         <div className="flex items-center justify-between">
-          <Link href="/" className="text-2xl font-light text-neutral-900">
+          <Link href="/" className="text-xl font-light text-neutral-900 tracking-wide">
             臻选
           </Link>
 

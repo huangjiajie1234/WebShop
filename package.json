@@ -13,7 +13,8 @@
     "db:push": "prisma db push",
     "db:seed": "tsx scripts/seed.ts",
     "init:owner": "tsx scripts/init-owner.ts",
-    "test:integration": "tsx __tests__/integration.test.ts"
+    "test:integration": "tsx __tests__/integration.test.ts",
+    "test:auth": "tsx __tests__/auth-http.test.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

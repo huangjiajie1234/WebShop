@@ -12,12 +12,16 @@ export default async function Home() {
   });
 
   return (
-    <div className="min-h-screen bg-neutral-50">
+    <div className="min-h-screen bg-white">
       <Header session={session} />
-      <main className="container mx-auto px-4 py-8">
-        <div className="mb-8">
-          <h1 className="text-3xl font-light text-neutral-900 mb-2">臻选商品</h1>
-          <p className="text-neutral-600">发现生活中的美好细节</p>
+      <main className="max-w-4xl mx-auto px-6 py-12">
+        <div className="mb-12 pb-8 border-b border-neutral-200">
+          <h1 className="text-4xl font-light text-neutral-900 mb-3 tracking-tight">
+            臻选商品
+          </h1>
+          <p className="text-neutral-600 font-light">
+            发现生活中的美好细节
+          </p>
         </div>
         <ProductList products={products} />
       </main>

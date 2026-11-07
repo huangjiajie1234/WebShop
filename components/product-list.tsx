@@ -65,55 +65,74 @@ export default function ProductList({ products }: { products: Product[] }) {
   }
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-      {products.map((product) => (
-        <Card key={product.id} className="overflow-hidden border-neutral-200">
-          <div className="aspect-square relative bg-neutral-100">
-            {product.imageUrl ? (
-              <Image
-                src={product.imageUrl}
-                alt={product.name}
-                fill
-                className="object-cover"
-              />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center text-neutral-400">
-                暂无图片
-              </div>
-            )}
-            {product.soldOut && (
-              <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
-                <Badge variant="secondary" className="bg-white text-neutral-900">
-                  已售罄
-                </Badge>
-              </div>
-            )}
-          </div>
-          <CardContent className="p-4">
-            <h3 className="font-medium text-neutral-900 mb-1">{product.name}</h3>
-            <p className="text-sm text-neutral-600 line-clamp-2 mb-2">
-              {product.description}
-            </p>
-            {product.category && (
-              <Badge variant="outline" className="text-xs mb-2">
-                {product.category}
-              </Badge>
-            )}
-            <div className="text-lg font-semibold text-neutral-900">
-              {formatPrice(product.price)}
+    <div className="space-y-1">
+      {products.map((product, index) => (
+        <div key={product.id}>
+          {index > 0 && <div className="h-px bg-neutral-200" />}
+          <div className="flex gap-6 py-6 hover:bg-neutral-50 transition-colors">
+            <div className="w-32 h-32 flex-shrink-0 bg-neutral-100 relative">
+              {product.imageUrl ? (
+                <Image
+                  src={product.imageUrl}
+                  alt={product.name}
+                  fill
+                  className="object-cover"
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center text-neutral-400 text-xs">
+                  占位图片
+                </div>
+              )}
+              {product.soldOut && (
+                <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
+                  <span className="text-white text-xs font-medium">已售罄</span>
+                </div>
+              )}
             </div>
-          </CardContent>
-          <CardFooter className="p-4 pt-0">
-            <Button
-              className="w-full"
-              onClick={() => addToCart(product.id)}
-              disabled={product.soldOut || loading === product.id}
-            >
-              <ShoppingCart className="mr-2 h-4 w-4" />
-              {product.soldOut ? "已售罄" : "加入购物车"}
-            </Button>
-          </CardFooter>
-        </Card>
+            
+            <div className="flex-1 min-w-0">
+              <div className="flex items-start justify-between gap-4">
+                <div className="flex-1">
+                  <h3 className="text-lg font-normal text-neutral-900 mb-1">
+                    {product.name}
+                  </h3>
+                  {product.category && (
+                    <div className="text-xs text-neutral-500 mb-2 uppercase tracking-wider">
+                      {product.category}
+                    </div>
+                  )}
+                  <p className="text-sm text-neutral-600 leading-relaxed">
+                    {product.description}
+                  </p>
+                </div>
+                
+                <div className="text-right flex-shrink-0">
+                  <div className="text-xl font-light text-neutral-900 mb-3">
+                    {formatPrice(product.price)}
+                  </div>
+                  <Button
+                    variant={product.soldOut ? "outline" : "default"}
+                    size="sm"
+                    onClick={() => addToCart(product.id)}
+                    disabled={product.soldOut || loading === product.id}
+                    className="min-w-[120px]"
+                  >
+                    {loading === product.id ? (
+                      "添加中..."
+                    ) : product.soldOut ? (
+                      "已售罄"
+                    ) : (
+                      <>
+                        <ShoppingCart className="mr-2 h-4 w-4" />
+                        加入购物车
+                      </>
+                    )}
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       ))}
     </div>
   );
