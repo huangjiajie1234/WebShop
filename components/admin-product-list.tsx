@@ -1,0 +1,301 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import Image from "next/image";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Edit, Trash2, Plus } from "lucide-react";
+
+type Product = {
+  id: string;
+  name: string;
+  description: string;
+  price: number;
+  imageUrl: string | null;
+  category: string | null;
+  soldOut: boolean;
+};
+
+export default function AdminProductList({ products }: { products: Product[] }) {
+  const router = useRouter();
+  const [editingProduct, setEditingProduct] = useState<Product | null>(null);
+  const [isCreateOpen, setIsCreateOpen] = useState(false);
+  const [isEditOpen, setIsEditOpen] = useState(false);
+  const [loading, setLoading] = useState(false);
+
+  const formatPrice = (price: number) => {
+    return `¥${(price / 100).toFixed(2)}`;
+  };
+
+  const handleCreate = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setLoading(true);
+
+    const formData = new FormData(e.currentTarget);
+    const data = {
+      name: formData.get("name") as string,
+      description: formData.get("description") as string,
+      price: Math.round(parseFloat(formData.get("price") as string) * 100),
+      imageUrl: formData.get("imageUrl") as string || null,
+      category: formData.get("category") as string || null,
+      soldOut: formData.get("soldOut") === "on",
+    };
+
+    try {
+      const response = await fetch("/api/products", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+
+      if (response.ok) {
+        setIsCreateOpen(false);
+        router.refresh();
+      } else {
+        alert("创建失败");
+      }
+    } catch (error) {
+      console.error(error);
+      alert("创建失败");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleUpdate = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!editingProduct) return;
+
+    setLoading(true);
+
+    const formData = new FormData(e.currentTarget);
+    const data = {
+      name: formData.get("name") as string,
+      description: formData.get("description") as string,
+      price: Math.round(parseFloat(formData.get("price") as string) * 100),
+      imageUrl: formData.get("imageUrl") as string || null,
+      category: formData.get("category") as string || null,
+      soldOut: formData.get("soldOut") === "on",
+    };
+
+    try {
+      const response = await fetch(`/api/products/${editingProduct.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+
+      if (response.ok) {
+        setIsEditOpen(false);
+        setEditingProduct(null);
+        router.refresh();
+      } else {
+        alert("更新失败");
+      }
+    } catch (error) {
+      console.error(error);
+      alert("更新失败");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleDelete = async (id: string) => {
+    if (!confirm("确定要删除这个产品吗?")) return;
+
+    try {
+      const response = await fetch(`/api/products/${id}`, {
+        method: "DELETE",
+      });
+
+      if (response.ok) {
+        router.refresh();
+      } else {
+        alert("删除失败");
+      }
+    } catch (error) {
+      console.error(error);
+      alert("删除失败");
+    }
+  };
+
+  const ProductForm = ({ product }: { product?: Product }) => {
+    const defaultPrice = product ? (product.price / 100).toFixed(2) : "";
+
+    return (
+      <form onSubmit={product ? handleUpdate : handleCreate} className="space-y-4">
+        <div className="space-y-2">
+          <Label htmlFor="name">商品名称</Label>
+          <Input
+            id="name"
+            name="name"
+            defaultValue={product?.name}
+            required
+          />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="description">商品描述</Label>
+          <Textarea
+            id="description"
+            name="description"
+            defaultValue={product?.description}
+            required
+            rows={3}
+          />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="price">价格 (元)</Label>
+          <Input
+            id="price"
+            name="price"
+            type="number"
+            step="0.01"
+            min="0"
+            defaultValue={defaultPrice}
+            required
+          />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="imageUrl">图片URL</Label>
+          <Input
+            id="imageUrl"
+            name="imageUrl"
+            type="url"
+            defaultValue={product?.imageUrl || ""}
+          />
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="category">分类</Label>
+          <Input
+            id="category"
+            name="category"
+            defaultValue={product?.category || ""}
+          />
+        </div>
+        <div className="flex items-center gap-2">
+          <input
+            type="checkbox"
+            id="soldOut"
+            name="soldOut"
+            defaultChecked={product?.soldOut}
+            className="rounded"
+          />
+          <Label htmlFor="soldOut">已售罄</Label>
+        </div>
+        <Button type="submit" className="w-full" disabled={loading}>
+          {loading ? "保存中..." : "保存"}
+        </Button>
+      </form>
+    );
+  };
+
+  return (
+    <div>
+      <div className="mb-6">
+        <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
+          <DialogTrigger asChild>
+            <Button>
+              <Plus className="mr-2 h-4 w-4" />
+              添加商品
+            </Button>
+          </DialogTrigger>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>添加商品</DialogTitle>
+              <DialogDescription>创建新的商品</DialogDescription>
+            </DialogHeader>
+            <ProductForm />
+          </DialogContent>
+        </Dialog>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {products.map((product) => (
+          <Card key={product.id}>
+            <CardContent className="p-4">
+              <div className="aspect-square relative bg-neutral-100 rounded mb-4">
+                {product.imageUrl ? (
+                  <Image
+                    src={product.imageUrl}
+                    alt={product.name}
+                    fill
+                    className="object-cover rounded"
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center text-neutral-400">
+                    暂无图片
+                  </div>
+                )}
+              </div>
+              <h3 className="font-medium text-neutral-900 mb-1">{product.name}</h3>
+              <p className="text-sm text-neutral-600 line-clamp-2 mb-2">
+                {product.description}
+              </p>
+              {product.category && (
+                <Badge variant="outline" className="text-xs mb-2">
+                  {product.category}
+                </Badge>
+              )}
+              {product.soldOut && (
+                <Badge variant="secondary" className="mb-2">
+                  已售罄
+                </Badge>
+              )}
+              <div className="text-lg font-semibold text-neutral-900 mb-4">
+                {formatPrice(product.price)}
+              </div>
+              <div className="flex gap-2">
+                <Dialog
+                  open={isEditOpen && editingProduct?.id === product.id}
+                  onOpenChange={(open) => {
+                    setIsEditOpen(open);
+                    if (!open) setEditingProduct(null);
+                  }}
+                >
+                  <DialogTrigger asChild>
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="flex-1"
+                      onClick={() => setEditingProduct(product)}
+                    >
+                      <Edit className="mr-2 h-4 w-4" />
+                      编辑
+                    </Button>
+                  </DialogTrigger>
+                  <DialogContent>
+                    <DialogHeader>
+                      <DialogTitle>编辑商品</DialogTitle>
+                      <DialogDescription>更新商品信息</DialogDescription>
+                    </DialogHeader>
+                    <ProductForm product={editingProduct || undefined} />
+                  </DialogContent>
+                </Dialog>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => handleDelete(product.id)}
+                >
+                  <Trash2 className="h-4 w-4" />
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+    </div>
+  );
+}

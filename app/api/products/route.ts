@@ -1,0 +1,62 @@
+import { NextResponse } from "next/server";
+import { prisma } from "@/lib/db";
+import { auth } from "@/lib/auth";
+import { z } from "zod";
+
+const productSchema = z.object({
+  name: z.string().min(1),
+  description: z.string(),
+  price: z.number().int().positive(),
+  imageUrl: z.string().optional(),
+  category: z.string().optional(),
+  soldOut: z.boolean().optional(),
+});
+
+export async function GET() {
+  try {
+    const products = await prisma.product.findMany({
+      orderBy: { createdAt: "desc" },
+    });
+    return NextResponse.json(products);
+  } catch (error) {
+    console.error("获取产品错误:", error);
+    return NextResponse.json(
+      { error: "获取产品失败" },
+      { status: 500 }
+    );
+  }
+}
+
+export async function POST(request: Request) {
+  try {
+    const session = await auth();
+    if (!session?.user || session.user.role !== "OWNER") {
+      return NextResponse.json(
+        { error: "无权限" },
+        { status: 403 }
+      );
+    }
+
+    const body = await request.json();
+    const parsed = productSchema.safeParse(body);
+
+    if (!parsed.success) {
+      return NextResponse.json(
+        { error: "无效的输入" },
+        { status: 400 }
+      );
+    }
+
+    const product = await prisma.product.create({
+      data: parsed.data,
+    });
+
+    return NextResponse.json(product);
+  } catch (error) {
+    console.error("创建产品错误:", error);
+    return NextResponse.json(
+      { error: "创建产品失败" },
+      { status: 500 }
+    );
+  }
+}
