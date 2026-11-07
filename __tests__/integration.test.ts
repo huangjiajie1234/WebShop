@@ -37,15 +37,15 @@ function test(name: string, fn: () => Promise<void>) {
 
 async function cleanup() {
   // 清理测试数据
-  await prisma.cartItem.deleteMany({
-    where: {
-      user: {
-        email: {
-          startsWith: 'test-'
-        }
-      }
-    }
+  const testUsers = await prisma.user.findMany({
+    where: { email: { startsWith: 'test-' } },
+    select: { id: true },
   });
+  if (testUsers.length > 0) {
+    await prisma.cartItem.deleteMany({
+      where: { ownerKey: { in: testUsers.map((user) => `user:${user.id}`) } },
+    });
+  }
   
   await prisma.user.deleteMany({
     where: {
@@ -148,16 +148,16 @@ const testCartPriceAccuracy = test('购物车价格精确计算(分为单位)', 
   
   // 添加到购物车
   await prisma.cartItem.create({
-    data: { userId: user.id, productId: product1.id, quantity: 2 }
+    data: { ownerKey: `user:${user.id}`, productId: product1.id, quantity: 2 }
   });
   
   await prisma.cartItem.create({
-    data: { userId: user.id, productId: product2.id, quantity: 1 }
+    data: { ownerKey: `user:${user.id}`, productId: product2.id, quantity: 1 }
   });
   
   // 计算总价
   const cartItems = await prisma.cartItem.findMany({
-    where: { userId: user.id },
+    where: { ownerKey: `user:${user.id}` },
     include: { product: true }
   });
   
@@ -171,7 +171,7 @@ const testCartPriceAccuracy = test('购物车价格精确计算(分为单位)', 
   }
   
   // 清理
-  await prisma.cartItem.deleteMany({ where: { userId: user.id } });
+  await prisma.cartItem.deleteMany({ where: { ownerKey: `user:${user.id}` } });
   await prisma.product.deleteMany({ where: { id: { in: [product1.id, product2.id] } } });
   await prisma.user.delete({ where: { id: user.id } });
 });
@@ -235,12 +235,12 @@ const testCartAuthorization = test('购物车跨用户隔离', async () => {
   
   // User1的购物车项
   const cartItem = await prisma.cartItem.create({
-    data: { userId: user1.id, productId: product.id, quantity: 1 }
+    data: { ownerKey: `user:${user1.id}`, productId: product.id, quantity: 1 }
   });
   
   // User2不应该能看到User1的购物车项
   const user2Cart = await prisma.cartItem.findMany({
-    where: { userId: user2.id }
+    where: { ownerKey: `user:${user2.id}` }
   });
   
   if (user2Cart.length > 0) {

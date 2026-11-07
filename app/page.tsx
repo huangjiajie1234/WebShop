@@ -2,6 +2,7 @@ import { prisma } from "@/lib/db";
 import { auth } from "@/lib/auth";
 import ProductList from "@/components/product-list";
 import Header from "@/components/header";
+import MobileCartBar from "@/components/mobile-cart-bar";
 
 export const dynamic = "force-dynamic";
 
@@ -12,19 +13,21 @@ export default async function Home() {
   });
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-[#f6f4f1]">
       <Header session={session} />
-      <main className="max-w-4xl mx-auto px-6 py-12">
-        <div className="mb-12 pb-8 border-b border-neutral-200">
-          <h1 className="text-4xl font-light text-neutral-900 mb-3 tracking-tight">
+      <main className="mx-auto max-w-6xl px-4 pb-28 pt-6 sm:px-6 sm:pb-16 sm:pt-10">
+        <section className="mb-6 sm:mb-10">
+          <p className="text-xs tracking-[0.28em] text-neutral-500">ATELIER</p>
+          <h1 className="mt-2 text-3xl font-light tracking-tight text-neutral-900 sm:text-5xl">
             臻选商品
           </h1>
-          <p className="text-neutral-600 font-light">
+          <p className="mt-2 max-w-xl text-sm text-neutral-600 sm:text-base">
             发现生活中的美好细节
           </p>
-        </div>
+        </section>
         <ProductList products={products} />
       </main>
+      <MobileCartBar />
     </div>
   );
 }

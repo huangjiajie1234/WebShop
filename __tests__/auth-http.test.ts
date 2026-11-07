@@ -31,31 +31,56 @@ function test(name: string, fn: () => Promise<void>) {
   };
 }
 
-// 测试1: 未登录访问购物车API应返回401
-const testUnauthenticatedCartAccess = test('未登录访问购物车API返回401', async () => {
-  const response = await fetch(`${BASE_URL}/api/cart`, {
-    method: 'GET',
-    headers: { 'Cookie': '' }
-  });
-  
-  if (response.status !== 401) {
-    throw new Error(`期望401,实际${response.status}`);
+function cookiePair(setCookie: string | null) {
+  if (!setCookie) return '';
+  const match = setCookie.match(/cart_guest=[^;]+/);
+  return match ? match[0] : '';
+}
+
+// 测试1: 未登录可以读取购物车
+const testUnauthenticatedCartAccess = test('未登录可以读取购物车', async () => {
+  const response = await fetch(`${BASE_URL}/api/cart`, { method: 'GET' });
+  if (response.status !== 200) {
+    throw new Error(`期望200,实际${response.status}`);
+  }
+  const data = await response.json();
+  if (!Array.isArray(data.items) || typeof data.total !== 'number') {
+    throw new Error('购物车响应缺少 items 或 total');
+  }
+  if (!cookiePair(response.headers.get('set-cookie'))) {
+    throw new Error('未写入访客购物车 cookie');
   }
 });
 
-// 测试2: 未登录添加到购物车应返回401
-const testUnauthenticatedAddToCart = test('未登录添加购物车返回401', async () => {
+// 测试2: 未登录可以加入购物车，总价随商品变化
+const testUnauthenticatedAddToCart = test('未登录可以加入购物车', async () => {
+  const productsResponse = await fetch(`${BASE_URL}/api/products`);
+  const products = await productsResponse.json();
+  const product = products.find((item: { soldOut: boolean }) => !item.soldOut);
+  if (!product) throw new Error('没有可购买商品');
+
   const response = await fetch(`${BASE_URL}/api/cart`, {
     method: 'POST',
-    headers: { 
-      'Content-Type': 'application/json',
-      'Cookie': ''
-    },
-    body: JSON.stringify({ productId: 'test', quantity: 1 })
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ productId: product.id, quantity: 1 })
   });
-  
-  if (response.status !== 401) {
-    throw new Error(`期望401,实际${response.status}`);
+
+  if (response.status !== 200) {
+    throw new Error(`期望200,实际${response.status}`);
+  }
+  const data = await response.json();
+  const added = data.items.find((item: { product: { id: string } }) => item.product.id === product.id);
+  if (!added) throw new Error('响应中没有刚加入的商品');
+  if (data.total < product.price) {
+    throw new Error(`总价 ${data.total} 小于商品价格 ${product.price}`);
+  }
+
+  const cookie = cookiePair(response.headers.get('set-cookie'));
+  if (added?.id && cookie) {
+    await fetch(`${BASE_URL}/api/cart/${added.id}`, {
+      method: 'DELETE',
+      headers: { Cookie: cookie }
+    });
   }
 });
 

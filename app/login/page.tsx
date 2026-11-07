@@ -46,7 +46,7 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-neutral-50 flex items-center justify-center p-4">
+    <div className="flex min-h-screen items-center justify-center bg-[#f6f4f1] p-4">
       <Card className="w-full max-w-md">
         <CardHeader>
           <CardTitle>登录</CardTitle>
@@ -77,7 +77,7 @@ export default function LoginPage() {
             {error && (
               <div className="text-sm text-red-600">{error}</div>
             )}
-            <Button type="submit" className="w-full" disabled={loading}>
+            <Button type="submit" className="h-11 min-h-11 w-full" disabled={loading}>
               {loading ? "登录中..." : "登录"}
             </Button>
             <div className="text-sm text-center text-neutral-600">

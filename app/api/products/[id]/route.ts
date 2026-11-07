@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { auth } from "@/lib/auth";
 import { z } from "zod";
+import { publishCatalogEvent } from "@/lib/catalog-events";
 
 const productUpdateSchema = z.object({
   name: z.string().min(1).optional(),
@@ -66,6 +67,13 @@ export async function PATCH(
     const product = await prisma.product.update({
       where: { id },
       data: parsed.data,
+    });
+
+    await publishCatalogEvent({
+      type: "product",
+      id: product.id,
+      soldOut: product.soldOut,
+      price: product.price,
     });
 
     return NextResponse.json(product);

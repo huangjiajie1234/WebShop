@@ -18,9 +18,9 @@ export default async function AdminPage() {
   });
 
   return (
-    <div className="min-h-screen bg-neutral-50">
+    <div className="min-h-screen bg-[#f6f4f1]">
       <Header session={session} />
-      <main className="container mx-auto px-4 py-8">
+      <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10">
         <div className="mb-8">
           <h1 className="text-3xl font-light text-neutral-900 mb-2">管理后台</h1>
           <p className="text-neutral-600">管理商品和库存</p>
