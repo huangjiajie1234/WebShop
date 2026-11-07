@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
 import Header from "@/components/header";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -128,19 +127,10 @@ export default function CartPage() {
                 <Card key={item.id}>
                   <CardContent className="p-4">
                     <div className="flex gap-4">
-                      <div className="w-24 h-24 relative bg-neutral-100 rounded flex-shrink-0">
-                        {item.product.imageUrl ? (
-                          <Image
-                            src={item.product.imageUrl}
-                            alt={item.product.name}
-                            fill
-                            className="object-cover rounded"
-                          />
-                        ) : (
-                          <div className="w-full h-full flex items-center justify-center text-neutral-400 text-xs">
-                            暂无图片
-                          </div>
-                        )}
+                      <div className="w-24 h-24 relative bg-neutral-100 rounded flex-shrink-0 border border-neutral-200 flex items-center justify-center">
+                        <div className="text-center px-1">
+                          <div className="text-neutral-400 text-[10px]">示例商品</div>
+                        </div>
                       </div>
                       <div className="flex-1">
                         <div className="flex justify-between items-start mb-2">

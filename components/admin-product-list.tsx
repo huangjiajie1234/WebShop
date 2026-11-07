@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -224,19 +223,11 @@ export default function AdminProductList({ products }: { products: Product[] }) 
         {products.map((product) => (
           <Card key={product.id}>
             <CardContent className="p-4">
-              <div className="aspect-square relative bg-neutral-100 rounded mb-4">
-                {product.imageUrl ? (
-                  <Image
-                    src={product.imageUrl}
-                    alt={product.name}
-                    fill
-                    className="object-cover rounded"
-                  />
-                ) : (
-                  <div className="w-full h-full flex items-center justify-center text-neutral-400">
-                    暂无图片
-                  </div>
-                )}
+              <div className="aspect-square relative bg-neutral-100 rounded mb-4 border border-neutral-200 flex items-center justify-center">
+                <div className="text-center px-2">
+                  <div className="text-neutral-400 text-sm mb-1">示例商品</div>
+                  <div className="text-neutral-400 text-xs">待上传图片</div>
+                </div>
               </div>
               <h3 className="font-medium text-neutral-900 mb-1">{product.name}</h3>
               <p className="text-sm text-neutral-600 line-clamp-2 mb-2">

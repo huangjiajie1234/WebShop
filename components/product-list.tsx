@@ -1,10 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardFooter } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { ShoppingCart } from "lucide-react";
 import { useRouter } from "next/navigation";
 
@@ -70,19 +67,11 @@ export default function ProductList({ products }: { products: Product[] }) {
         <div key={product.id}>
           {index > 0 && <div className="h-px bg-neutral-200" />}
           <div className="flex gap-6 py-6 hover:bg-neutral-50 transition-colors">
-            <div className="w-32 h-32 flex-shrink-0 bg-neutral-100 relative">
-              {product.imageUrl ? (
-                <Image
-                  src={product.imageUrl}
-                  alt={product.name}
-                  fill
-                  className="object-cover"
-                />
-              ) : (
-                <div className="w-full h-full flex items-center justify-center text-neutral-400 text-xs">
-                  占位图片
-                </div>
-              )}
+            <div className="w-32 h-32 flex-shrink-0 bg-neutral-100 relative border border-neutral-200 flex items-center justify-center">
+              <div className="text-center px-2">
+                <div className="text-neutral-400 text-xs mb-1">示例商品</div>
+                <div className="text-neutral-400 text-[10px]">待上传图片</div>
+              </div>
               {product.soldOut && (
                 <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
                   <span className="text-white text-xs font-medium">已售罄</span>
