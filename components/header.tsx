@@ -30,10 +30,8 @@ export default function Header({ session }: { session: Session | null }) {
 
             {session ? (
               <DropdownMenu>
-                <DropdownMenuTrigger asChild>
-                  <Button variant="ghost" size="icon">
-                    <User className="h-5 w-5" />
-                  </Button>
+                <DropdownMenuTrigger render={<Button variant="ghost" size="icon" />}>
+                  <User className="h-5 w-5" />
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
                   <div className="px-2 py-1.5 text-sm text-neutral-600">
@@ -52,11 +50,13 @@ export default function Header({ session }: { session: Session | null }) {
                     </>
                   )}
                   <form action="/api/auth/signout" method="post">
-                    <DropdownMenuItem asChild>
-                      <button type="submit" className="w-full">
-                        <LogOut className="mr-2 h-4 w-4" />
-                        退出登录
-                      </button>
+                    <DropdownMenuItem
+                      render={
+                        <button type="submit" className="w-full" />
+                      }
+                    >
+                      <LogOut className="mr-2 h-4 w-4" />
+                      退出登录
                     </DropdownMenuItem>
                   </form>
                 </DropdownMenuContent>

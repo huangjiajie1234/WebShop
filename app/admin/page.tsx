@@ -4,6 +4,8 @@ import { prisma } from "@/lib/db";
 import Header from "@/components/header";
 import AdminProductList from "@/components/admin-product-list";
 
+export const dynamic = "force-dynamic";
+
 export default async function AdminPage() {
   const session = await auth();
 

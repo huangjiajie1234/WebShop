@@ -3,6 +3,8 @@ import { auth } from "@/lib/auth";
 import ProductList from "@/components/product-list";
 import Header from "@/components/header";
 
+export const dynamic = "force-dynamic";
+
 export default async function Home() {
   const session = await auth();
   const products = await prisma.product.findMany({

@@ -206,11 +206,9 @@ export default function AdminProductList({ products }: { products: Product[] }) 
     <div>
       <div className="mb-6">
         <Dialog open={isCreateOpen} onOpenChange={setIsCreateOpen}>
-          <DialogTrigger asChild>
-            <Button>
-              <Plus className="mr-2 h-4 w-4" />
-              添加商品
-            </Button>
+          <DialogTrigger render={<Button />}>
+            <Plus className="mr-2 h-4 w-4" />
+            添加商品
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
@@ -265,16 +263,18 @@ export default function AdminProductList({ products }: { products: Product[] }) 
                     if (!open) setEditingProduct(null);
                   }}
                 >
-                  <DialogTrigger asChild>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="flex-1"
-                      onClick={() => setEditingProduct(product)}
-                    >
-                      <Edit className="mr-2 h-4 w-4" />
-                      编辑
-                    </Button>
+                  <DialogTrigger
+                    render={
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="flex-1"
+                        onClick={() => setEditingProduct(product)}
+                      />
+                    }
+                  >
+                    <Edit className="mr-2 h-4 w-4" />
+                    编辑
                   </DialogTrigger>
                   <DialogContent>
                     <DialogHeader>
