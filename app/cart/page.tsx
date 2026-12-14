@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Header from "@/components/header";
+import StoreFrame from "@/components/store-frame";
 import ProductVisual from "@/components/product-visual";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -46,19 +46,15 @@ export default function CartPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#f6f4f1]">
-        <Header session={session} />
-        <div className="mx-auto max-w-6xl px-4 py-16 text-center text-neutral-500">
-          加载中...
-        </div>
-      </div>
+      <StoreFrame session={session}>
+        <div className="px-4 py-16 text-center text-neutral-500">加载中...</div>
+      </StoreFrame>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#f6f4f1]">
-      <Header session={session} />
-      <main className="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-10">
+    <StoreFrame session={session}>
+      <main className="px-4 py-6 sm:px-8 sm:py-10">
         <div className="mb-6 flex items-end justify-between gap-3">
           <h1 className="text-3xl font-light tracking-tight text-neutral-900">购物车</h1>
           <Link href="/" className="text-sm text-neutral-600 underline-offset-4 hover:underline">
@@ -170,6 +166,6 @@ export default function CartPage() {
           </div>
         )}
       </main>
-    </div>
+    </StoreFrame>
   );
 }

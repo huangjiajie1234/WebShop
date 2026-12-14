@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
+import StoreFrame from "@/components/store-frame";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -46,7 +47,8 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#f6f4f1] p-4">
+    <StoreFrame session={null}>
+    <div className="flex min-h-[calc(100dvh-4rem)] items-center justify-center p-4 lg:min-h-screen">
       <Card className="w-full max-w-md">
         <CardHeader>
           <CardTitle>注册</CardTitle>
@@ -100,5 +102,6 @@ export default function RegisterPage() {
         </CardContent>
       </Card>
     </div>
+    </StoreFrame>
   );
 }

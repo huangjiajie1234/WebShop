@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { BlurFade } from "@/components/ui/blur-fade";
 import { useCart } from "@/components/cart-provider";
 import ProductVisual from "@/components/product-visual";
 
@@ -15,11 +16,21 @@ type Product = {
   soldOut: boolean;
 };
 
-export default function ProductList({ products }: { products: Product[] }) {
+export default function ProductList({
+  products,
+  category: categoryProp,
+  onCategoryChange,
+}: {
+  products: Product[];
+  category?: string;
+  onCategoryChange?: (category: string) => void;
+}) {
   const { addToCart, soldOutById, priceById } = useCart();
   const [loading, setLoading] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [category, setCategory] = useState("全部");
+  const [internalCategory, setInternalCategory] = useState("全部");
+  const category = categoryProp ?? internalCategory;
+  const setCategory = onCategoryChange ?? setInternalCategory;
 
   const categories = useMemo(() => {
     const names = products
@@ -54,7 +65,7 @@ export default function ProductList({ products }: { products: Product[] }) {
 
   return (
     <div>
-      <div className="-mx-4 mb-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
+      <div className="-mx-4 mb-8 flex gap-1 overflow-x-auto px-4 sm:mx-0 sm:px-0">
         {categories.map((name) => {
           const active = name === category;
           return (
@@ -62,10 +73,10 @@ export default function ProductList({ products }: { products: Product[] }) {
               key={name}
               type="button"
               onClick={() => setCategory(name)}
-              className={`h-11 shrink-0 rounded-full px-4 text-sm ${
+              className={`h-11 shrink-0 px-3 text-sm tracking-[0.16em] ${
                 active
-                  ? "bg-neutral-900 text-white"
-                  : "bg-white text-neutral-700 ring-1 ring-neutral-200"
+                  ? "text-neutral-900 underline decoration-brand decoration-2 underline-offset-8"
+                  : "text-neutral-500"
               }`}
             >
               {name}
@@ -77,49 +88,54 @@ export default function ProductList({ products }: { products: Product[] }) {
       {visible.length === 0 ? (
         <div className="py-16 text-center text-neutral-500">这个分类还没有商品</div>
       ) : (
-        <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
-          {visible.map((product) => {
+        <div className="grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-6 lg:grid-cols-3">
+          {visible.map((product, index) => {
             const soldOut = soldOutById[product.id] ?? product.soldOut;
             const price = priceById[product.id] ?? product.price;
             return (
-              <article
+              <BlurFade
                 key={product.id}
-                className="flex flex-col overflow-hidden rounded-2xl border border-neutral-200 bg-white"
+                inView
+                delay={index * 0.04}
+                direction="up"
+                offset={8}
               >
-                <ProductVisual
-                  name={product.name}
-                  category={product.category}
-                  imageUrl={product.imageUrl}
-                  soldOut={soldOut}
-                  className="aspect-[4/5] sm:aspect-square"
-                />
-                <div className="flex flex-1 flex-col p-3 sm:p-4">
-                  {product.category && (
-                    <div className="mb-1 text-[11px] tracking-[0.16em] text-neutral-500">
-                      {product.category}
+                <article id={`shop-${product.id}`} className="scroll-mt-24">
+                  <ProductVisual
+                    name={product.name}
+                    category={product.category}
+                    imageUrl={product.imageUrl}
+                    soldOut={soldOut}
+                    className="aspect-[3/4] w-full"
+                  />
+                  <div className="mt-3 flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      {product.category && (
+                        <div className="text-[10px] tracking-[0.2em] text-neutral-500">
+                          {product.category}
+                        </div>
+                      )}
+                      <h3 className="truncate text-sm text-neutral-900 sm:text-base">
+                        {product.name}
+                      </h3>
                     </div>
-                  )}
-                  <h3 className="line-clamp-2 text-sm font-medium text-neutral-900 sm:text-base">
-                    {product.name}
-                  </h3>
-                  <p className="mt-1 line-clamp-2 text-xs leading-5 text-neutral-600 sm:text-sm">
-                    {product.description}
-                  </p>
-                  <div className="mt-auto pt-3">
-                    <div className="mb-2 text-base tabular-nums text-neutral-900 sm:text-lg">
+                    <div className="shrink-0 text-sm tabular-nums text-neutral-900">
                       {formatPrice(price)}
                     </div>
-                    <Button
-                      variant={soldOut ? "outline" : "default"}
-                      onClick={() => handleAdd(product.id)}
-                      disabled={soldOut || loading === product.id}
-                      className="h-11 min-h-11 w-full"
-                    >
-                      {loading === product.id ? "添加中..." : soldOut ? "已售罄" : "加入购物车"}
-                    </Button>
                   </div>
-                </div>
-              </article>
+                  <p className="mt-1 line-clamp-2 text-xs leading-5 text-neutral-500">
+                    {product.description}
+                  </p>
+                  <Button
+                    variant={soldOut ? "outline" : "default"}
+                    onClick={() => handleAdd(product.id)}
+                    disabled={soldOut || loading === product.id}
+                    className="mt-3 h-11 min-h-11 w-full rounded-none"
+                  >
+                    {loading === product.id ? "添加中..." : soldOut ? "已售罄" : "加入购物车"}
+                  </Button>
+                </article>
+              </BlurFade>
             );
           })}
         </div>

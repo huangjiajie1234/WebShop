@@ -12,32 +12,59 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { cn } from "@/lib/utils";
 
-export default function Header({ session }: { session: Session | null }) {
+export default function Header({
+  session,
+  overlay = false,
+}: {
+  session: Session | null;
+  overlay?: boolean;
+}) {
   const { count, total } = useCart();
   const formattedTotal = `¥${(total / 100).toFixed(2)}`;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-neutral-200/80 bg-white/90 backdrop-blur">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <Link href="/" className="text-lg tracking-[0.22em] text-neutral-900">
+    <header
+      className={cn(
+        "z-50",
+        overlay
+          ? "absolute inset-x-0 top-0 lg:fixed lg:inset-auto lg:bottom-3 lg:left-3 lg:top-3"
+          : "sticky top-0 lg:fixed lg:inset-auto lg:bottom-3 lg:left-3 lg:top-3"
+      )}
+    >
+      <div
+        className={cn(
+          "flex h-16 items-center justify-between px-4 sm:px-6",
+          "lg:h-full lg:w-20 lg:flex-col lg:rounded-2xl lg:bg-paper lg:px-0 lg:py-4 lg:shadow-[0_12px_40px_rgba(26,18,22,0.12)]",
+          overlay ? "bg-transparent lg:bg-paper" : "border-b border-neutral-200 bg-paper/90 backdrop-blur lg:border-0 lg:bg-paper lg:backdrop-blur-none"
+        )}
+      >
+        <Link
+          href="/"
+          className="flex h-11 w-11 items-center justify-center bg-brand text-sm tracking-[0.18em] text-paper lg:h-14 lg:w-14"
+        >
           臻选
         </Link>
 
-        <nav className="flex items-center gap-1 sm:gap-2">
+        <nav className="hidden flex-1 flex-col items-center justify-center gap-6 lg:flex">
+          <Link
+            href="/#shop"
+            className="text-[11px] tracking-[0.28em] text-neutral-700 [writing-mode:vertical-rl]"
+          >
+            选购
+          </Link>
+        </nav>
+
+        <div className="flex items-center gap-1 sm:gap-2 lg:flex-col lg:gap-2">
           <Link
             href="/cart"
             aria-label={`购物车 ${count} 件，合计 ${formattedTotal}`}
-            className="inline-flex h-11 items-center gap-2 rounded-full px-2 text-neutral-800 hover:bg-neutral-100 sm:px-3"
+            className="relative inline-flex h-11 w-11 items-center justify-center text-neutral-900 hover:bg-neutral-100 lg:w-full"
           >
-            <span className="relative">
-              <ShoppingCart className="h-5 w-5" />
-              <span className="absolute -right-2 -top-2 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-neutral-900 px-1 text-[10px] text-white md:hidden">
-                {count}
-              </span>
-            </span>
-            <span className="hidden text-sm tabular-nums md:inline">
-              {count} · {formattedTotal}
+            <ShoppingCart className="h-5 w-5" />
+            <span className="absolute right-1 top-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-1 text-[10px] text-paper">
+              {count}
             </span>
           </Link>
 
@@ -74,12 +101,12 @@ export default function Header({ session }: { session: Session | null }) {
             </DropdownMenu>
           ) : (
             <Link href="/login">
-              <Button variant="outline" className="h-11 px-4">
+              <Button variant="outline" className="h-11 px-4 lg:w-[4.5rem] lg:px-0">
                 登录
               </Button>
             </Link>
           )}
-        </nav>
+        </div>
       </div>
     </header>
   );
