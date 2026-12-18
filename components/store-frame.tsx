@@ -14,7 +14,7 @@ export default function StoreFrame({
   return (
     <div className="min-h-screen bg-background">
       <Header session={session} overlay={overlay} />
-      <div className={overlay ? "" : "lg:pl-[7.25rem]"}>
+      <div className={overlay ? "" : "lg:pl-[15rem]"}>
         <PreviewNotice className="hidden border-b border-neutral-200 lg:block" />
         {children}
       </div>

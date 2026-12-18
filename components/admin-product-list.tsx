@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import ProductVisual from "@/components/product-visual";
@@ -18,6 +18,70 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Edit, Trash2, Plus } from "lucide-react";
+
+function SortIndexEditor({ id, sortIndex }: { id: string; sortIndex: number }) {
+  const router = useRouter();
+  const [value, setValue] = useState(String(sortIndex));
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    setValue(String(sortIndex));
+  }, [sortIndex]);
+
+  const save = async () => {
+    const next = Number.parseInt(value, 10);
+    if (!Number.isInteger(next)) {
+      setValue(String(sortIndex));
+      return;
+    }
+    if (next === sortIndex) return;
+
+    setSaving(true);
+    try {
+      const response = await fetch(`/api/products/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sortIndex: next }),
+      });
+      if (!response.ok) {
+        setValue(String(sortIndex));
+        alert("序号保存失败");
+        return;
+      }
+      router.refresh();
+    } catch (error) {
+      console.error(error);
+      setValue(String(sortIndex));
+      alert("序号保存失败");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  return (
+    <label className="flex items-center gap-2 text-sm text-neutral-500">
+      序号
+      <Input
+        aria-label="序号"
+        type="number"
+        step={1}
+        value={value}
+        disabled={saving}
+        onChange={(event) => setValue(event.target.value)}
+        onBlur={() => {
+          void save();
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "Enter") {
+            event.preventDefault();
+            event.currentTarget.blur();
+          }
+        }}
+        className="h-8 w-20 px-2 text-sm tabular-nums"
+      />
+    </label>
+  );
+}
 
 type Product = {
   id: string;
@@ -276,9 +340,7 @@ export default function AdminProductList({ products }: { products: Product[] }) 
                 <div className="text-lg font-semibold text-neutral-900">
                   {formatPrice(product.price)}
                 </div>
-                <div className="text-sm tabular-nums text-neutral-500">
-                  序号 {product.sortIndex}
-                </div>
+                <SortIndexEditor id={product.id} sortIndex={product.sortIndex} />
               </div>
               <div className="flex gap-2">
                 <Dialog

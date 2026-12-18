@@ -36,16 +36,19 @@ export default function Header({
     >
       <div
         className={cn(
-          "flex h-16 items-center justify-between px-4 sm:px-6",
-          "lg:h-full lg:w-20 lg:flex-col lg:rounded-2xl lg:bg-paper lg:px-0 lg:py-4 lg:shadow-[0_12px_40px_rgba(26,18,22,0.12)]",
+          "flex h-16 items-center justify-between gap-3 px-4 sm:px-6",
+          "lg:h-full lg:w-52 lg:flex-col lg:rounded-2xl lg:bg-paper lg:px-3 lg:py-4 lg:shadow-[0_12px_40px_rgba(26,18,22,0.12)]",
           overlay ? "bg-transparent lg:bg-paper" : "bg-paper/90 backdrop-blur lg:bg-paper lg:backdrop-blur-none"
         )}
       >
-        <Link
-          href="/"
-          className="flex h-11 items-center justify-center bg-brand px-2.5 text-[11px] font-medium tracking-[0.08em] text-paper lg:h-14 lg:w-[4.5rem] lg:px-1 lg:text-[10px] lg:tracking-[0.04em]"
-        >
-          ANSWER
+        <Link href="/" className="flex h-12 shrink-0 items-center lg:h-auto lg:w-full">
+          <img
+            src="/answer-logo.png"
+            alt="Answer"
+            width={1600}
+            height={637}
+            className="h-12 w-auto lg:h-auto lg:w-full"
+          />
         </Link>
 
         <nav className="hidden flex-1 flex-col items-center justify-center gap-6 lg:flex">
