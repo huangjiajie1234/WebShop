@@ -13,7 +13,7 @@ export default async function Home() {
   });
 
   return (
-    <StoreFrame session={session} overlay>
+    <StoreFrame session={session}>
       <HomeView products={products} />
       <MobileCartBar />
     </StoreFrame>
