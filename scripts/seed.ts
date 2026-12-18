@@ -9,7 +9,7 @@ const products = [
     price: 3500,
     imageUrl: "/products/bubble-endelise-set.png",
     category: "BUBBLE系列",
-    sortIndex: 140,
+    sortIndex: 130,
     soldOut: false,
   },
   {
@@ -18,7 +18,7 @@ const products = [
     price: 3500,
     imageUrl: "/products/bubble-surtr-set.png",
     category: "BUBBLE系列",
-    sortIndex: 130,
+    sortIndex: 140,
     soldOut: false,
   },
   {
@@ -36,7 +36,7 @@ const products = [
     price: 3500,
     imageUrl: "/products/bubble-surtr-stand.png",
     category: "BUBBLE系列",
-    sortIndex: 150,
+    sortIndex: 160,
     soldOut: false,
   },
   {
@@ -45,7 +45,7 @@ const products = [
     price: 3500,
     imageUrl: "/products/bubble-endelise-stand.png",
     category: "BUBBLE系列",
-    sortIndex: 160,
+    sortIndex: 150,
     soldOut: false,
   },
   {
@@ -63,7 +63,7 @@ const products = [
     price: 3500,
     imageUrl: "/products/fashion-endelise-winter.png",
     category: "时装系列",
-    sortIndex: 120,
+    sortIndex: 110,
     soldOut: false,
   },
   {
@@ -72,7 +72,7 @@ const products = [
     price: 3500,
     imageUrl: "/products/fashion-surtr-music.png",
     category: "时装系列",
-    sortIndex: 110,
+    sortIndex: 120,
     soldOut: false,
   },
   {
@@ -81,7 +81,7 @@ const products = [
     price: 4500,
     imageUrl: "/products/ruby-surtr-set.png",
     category: "RUBY系列",
-    sortIndex: 80,
+    sortIndex: 50,
     soldOut: false,
   },
   {
@@ -117,7 +117,7 @@ const products = [
     price: 4000,
     imageUrl: "/products/ruby-endelise-stand.png",
     category: "RUBY系列",
-    sortIndex: 50,
+    sortIndex: 80,
     soldOut: false,
   },
   {
@@ -126,7 +126,7 @@ const products = [
     price: 6000,
     imageUrl: "/products/ice-cream-set.png",
     category: "单品",
-    sortIndex: 40,
+    sortIndex: 30,
     soldOut: false,
   },
   {
@@ -135,7 +135,7 @@ const products = [
     price: 5000,
     imageUrl: "/products/surtr-pvc-posters.png",
     category: "单品",
-    sortIndex: 30,
+    sortIndex: 40,
     soldOut: false,
   },
   {
@@ -144,7 +144,7 @@ const products = [
     price: 6000,
     imageUrl: "/products/gliemmer.png",
     category: "单品",
-    sortIndex: 20,
+    sortIndex: 10,
     soldOut: false,
   },
   {
@@ -153,7 +153,7 @@ const products = [
     price: 7000,
     imageUrl: "/products/asuka-birthday.png",
     category: "单品",
-    sortIndex: 10,
+    sortIndex: 20,
     soldOut: false,
   },
   {
