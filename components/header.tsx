@@ -13,6 +13,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
+import PreviewNotice from "@/components/preview-notice";
 
 export default function Header({
   session,
@@ -37,7 +38,7 @@ export default function Header({
         className={cn(
           "flex h-16 items-center justify-between px-4 sm:px-6",
           "lg:h-full lg:w-20 lg:flex-col lg:rounded-2xl lg:bg-paper lg:px-0 lg:py-4 lg:shadow-[0_12px_40px_rgba(26,18,22,0.12)]",
-          overlay ? "bg-transparent lg:bg-paper" : "border-b border-neutral-200 bg-paper/90 backdrop-blur lg:border-0 lg:bg-paper lg:backdrop-blur-none"
+          overlay ? "bg-transparent lg:bg-paper" : "bg-paper/90 backdrop-blur lg:bg-paper lg:backdrop-blur-none"
         )}
       >
         <Link
@@ -108,6 +109,7 @@ export default function Header({
           )}
         </div>
       </div>
+      <PreviewNotice className="border-b border-neutral-200 lg:hidden" />
     </header>
   );
 }
