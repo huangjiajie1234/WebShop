@@ -10,6 +10,7 @@ const productSchema = z.object({
   imageUrl: z.string().optional(),
   category: z.string().optional(),
   soldOut: z.boolean().optional(),
+  sortIndex: z.number().int(),
 });
 
 export async function GET() {

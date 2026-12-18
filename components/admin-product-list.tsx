@@ -27,6 +27,7 @@ type Product = {
   imageUrl: string | null;
   category: string | null;
   soldOut: boolean;
+  sortIndex: number;
 };
 
 export default function AdminProductList({ products }: { products: Product[] }) {
@@ -52,6 +53,7 @@ export default function AdminProductList({ products }: { products: Product[] }) 
       imageUrl: formData.get("imageUrl") as string || null,
       category: formData.get("category") as string || null,
       soldOut: formData.get("soldOut") === "on",
+      sortIndex: Number.parseInt(formData.get("sortIndex") as string, 10),
     };
 
     try {
@@ -89,6 +91,7 @@ export default function AdminProductList({ products }: { products: Product[] }) 
       imageUrl: formData.get("imageUrl") as string || null,
       category: formData.get("category") as string || null,
       soldOut: formData.get("soldOut") === "on",
+      sortIndex: Number.parseInt(formData.get("sortIndex") as string, 10),
     };
 
     try {
@@ -178,6 +181,17 @@ export default function AdminProductList({ products }: { products: Product[] }) 
           />
         </div>
         <div className="space-y-2">
+          <Label htmlFor="sortIndex">序号</Label>
+          <Input
+            id="sortIndex"
+            name="sortIndex"
+            type="number"
+            step="1"
+            defaultValue={product?.sortIndex ?? 0}
+            required
+          />
+        </div>
+        <div className="space-y-2">
           <Label htmlFor="category">分类</Label>
           <Input
             id="category"
@@ -245,8 +259,13 @@ export default function AdminProductList({ products }: { products: Product[] }) 
                   已售罄
                 </Badge>
               )}
-              <div className="text-lg font-semibold text-neutral-900 mb-4">
-                {formatPrice(product.price)}
+              <div className="mb-4 flex items-baseline justify-between gap-3">
+                <div className="text-lg font-semibold text-neutral-900">
+                  {formatPrice(product.price)}
+                </div>
+                <div className="text-sm tabular-nums text-neutral-500">
+                  序号 {product.sortIndex}
+                </div>
               </div>
               <div className="flex gap-2">
                 <Dialog
