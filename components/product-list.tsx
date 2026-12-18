@@ -108,21 +108,17 @@ export default function ProductList({
                     soldOut={soldOut}
                     className="aspect-[3/4] w-full"
                   />
-                  <div className="mt-3 flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      {product.category && (
-                        <div className="text-[10px] tracking-[0.2em] text-neutral-500">
-                          {product.category}
-                        </div>
-                      )}
-                      <h3 className="truncate text-sm text-neutral-900 sm:text-base">
-                        {product.name}
-                      </h3>
+                  <div className="mt-3 flex items-baseline justify-between gap-2">
+                    <div className="min-w-0 text-[10px] tracking-[0.2em] text-neutral-500">
+                      {product.category}
                     </div>
                     <div className="shrink-0 text-sm tabular-nums text-neutral-900">
                       {formatPrice(price)}
                     </div>
                   </div>
+                  <h3 className="mt-1 text-sm leading-5 text-neutral-900 sm:text-base">
+                    {product.name}
+                  </h3>
                   <p className="mt-1 line-clamp-2 text-xs leading-5 text-neutral-500">
                     {product.description}
                   </p>

@@ -24,7 +24,7 @@ export default function HomeHero() {
           startOnView={false}
           className="mt-4 text-[clamp(3.75rem,16vw,8rem)] font-medium leading-[0.85] tracking-tight"
         >
-          臻选
+          ANSWER
         </TextAnimate>
         <TextAnimate
           as="p"

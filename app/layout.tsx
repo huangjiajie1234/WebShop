@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "臻选",
+  title: "ANSWER",
   description: "发现生活中的美好细节",
 };
 

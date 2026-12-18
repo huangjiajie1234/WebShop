@@ -86,7 +86,7 @@ export default function CartPage() {
                     <div className="min-w-0 flex-1">
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <h3 className="truncate font-medium text-neutral-900">
+                          <h3 className="font-medium leading-5 text-neutral-900">
                             {item.product.name}
                           </h3>
                           {!item.isAvailable && (

@@ -42,9 +42,9 @@ export default function Header({
       >
         <Link
           href="/"
-          className="flex h-11 w-11 items-center justify-center bg-brand text-sm tracking-[0.18em] text-paper lg:h-14 lg:w-14"
+          className="flex h-11 items-center justify-center bg-brand px-2.5 text-[11px] font-medium tracking-[0.08em] text-paper lg:h-14 lg:w-[4.5rem] lg:px-1 lg:text-[10px] lg:tracking-[0.04em]"
         >
-          臻选
+          ANSWER
         </Link>
 
         <nav className="hidden flex-1 flex-col items-center justify-center gap-6 lg:flex">
