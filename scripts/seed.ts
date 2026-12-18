@@ -9,6 +9,7 @@ const products = [
     price: 3500,
     imageUrl: "/products/bubble-endelise-set.png",
     category: "BUBBLE系列",
+    sortIndex: 15,
     soldOut: false,
   },
   {
@@ -17,6 +18,7 @@ const products = [
     price: 3500,
     imageUrl: "/products/bubble-surtr-set.png",
     category: "BUBBLE系列",
+    sortIndex: 14,
     soldOut: false,
   },
   {
@@ -25,6 +27,7 @@ const products = [
     price: 7000,
     imageUrl: "/products/bubble-polaroid.png",
     category: "BUBBLE系列",
+    sortIndex: 13,
     soldOut: false,
   },
   {
@@ -33,6 +36,7 @@ const products = [
     price: 3500,
     imageUrl: "/products/bubble-surtr-stand.png",
     category: "BUBBLE系列",
+    sortIndex: 12,
     soldOut: false,
   },
   {
@@ -41,6 +45,7 @@ const products = [
     price: 3500,
     imageUrl: "/products/bubble-endelise-stand.png",
     category: "BUBBLE系列",
+    sortIndex: 11,
     soldOut: false,
   },
   {
@@ -49,6 +54,7 @@ const products = [
     price: 14000,
     imageUrl: "/products/bubble-laser-ticket.png",
     category: "BUBBLE系列",
+    sortIndex: 17,
     soldOut: false,
   },
   {
@@ -57,6 +63,7 @@ const products = [
     price: 3500,
     imageUrl: "/products/fashion-endelise-winter.png",
     category: "时装系列",
+    sortIndex: 10,
     soldOut: false,
   },
   {
@@ -65,6 +72,7 @@ const products = [
     price: 3500,
     imageUrl: "/products/fashion-surtr-music.png",
     category: "时装系列",
+    sortIndex: 9,
     soldOut: false,
   },
   {
@@ -73,6 +81,7 @@ const products = [
     price: 4500,
     imageUrl: "/products/ruby-surtr-set.png",
     category: "RUBY系列",
+    sortIndex: 8,
     soldOut: false,
   },
   {
@@ -81,6 +90,7 @@ const products = [
     price: 4000,
     imageUrl: "/products/ruby-surtr-stand.png",
     category: "RUBY系列",
+    sortIndex: 7,
     soldOut: false,
   },
   {
@@ -89,6 +99,7 @@ const products = [
     price: 17000,
     imageUrl: "/products/ruby-shell-card.png",
     category: "RUBY系列",
+    sortIndex: 16,
     soldOut: false,
   },
   {
@@ -97,6 +108,7 @@ const products = [
     price: 4500,
     imageUrl: "/products/ruby-endelise-set.png",
     category: "RUBY系列",
+    sortIndex: 6,
     soldOut: false,
   },
   {
@@ -105,6 +117,7 @@ const products = [
     price: 4000,
     imageUrl: "/products/ruby-endelise-stand.png",
     category: "RUBY系列",
+    sortIndex: 5,
     soldOut: false,
   },
   {
@@ -113,6 +126,7 @@ const products = [
     price: 6000,
     imageUrl: "/products/ice-cream-set.png",
     category: "单品",
+    sortIndex: 4,
     soldOut: false,
   },
   {
@@ -121,6 +135,7 @@ const products = [
     price: 5000,
     imageUrl: "/products/surtr-pvc-posters.png",
     category: "单品",
+    sortIndex: 3,
     soldOut: false,
   },
   {
@@ -129,6 +144,7 @@ const products = [
     price: 6000,
     imageUrl: "/products/gliemmer.png",
     category: "单品",
+    sortIndex: 2,
     soldOut: false,
   },
   {
@@ -137,6 +153,7 @@ const products = [
     price: 7000,
     imageUrl: "/products/asuka-birthday.png",
     category: "单品",
+    sortIndex: 1,
     soldOut: false,
   },
 ];
@@ -164,6 +181,7 @@ async function main() {
           imageUrl: product.imageUrl,
           category: product.category,
           soldOut: product.soldOut,
+          sortIndex: product.sortIndex,
         },
       });
       updated += 1;

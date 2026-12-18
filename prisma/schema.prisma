@@ -32,6 +32,7 @@ model Product {
   imageUrl    String?
   category    String?
   soldOut     Boolean   @default(false)
+  sortIndex   Int       @default(0)
   createdAt   DateTime  @default(now())
   updatedAt   DateTime  @updatedAt
   cartItems   CartItem[]

@@ -14,7 +14,7 @@ export default async function AdminPage() {
   }
 
   const products = await prisma.product.findMany({
-    orderBy: { createdAt: "desc" },
+    orderBy: { sortIndex: "asc" },
   });
 
   return (

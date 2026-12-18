@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export default async function Home() {
   const session = await auth();
   const products = await prisma.product.findMany({
-    orderBy: { createdAt: "desc" },
+    orderBy: { sortIndex: "asc" },
   });
 
   return (
