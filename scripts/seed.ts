@@ -9,7 +9,7 @@ const products = [
     price: 3500,
     imageUrl: "/products/bubble-endelise-set.png",
     category: "BUBBLE系列",
-    sortIndex: 150,
+    sortIndex: 140,
     soldOut: false,
   },
   {
@@ -18,7 +18,7 @@ const products = [
     price: 3500,
     imageUrl: "/products/bubble-surtr-set.png",
     category: "BUBBLE系列",
-    sortIndex: 140,
+    sortIndex: 130,
     soldOut: false,
   },
   {
@@ -27,7 +27,7 @@ const products = [
     price: 7000,
     imageUrl: "/products/bubble-polaroid.png",
     category: "BUBBLE系列",
-    sortIndex: 130,
+    sortIndex: 170,
     soldOut: false,
   },
   {
@@ -36,7 +36,7 @@ const products = [
     price: 3500,
     imageUrl: "/products/bubble-surtr-stand.png",
     category: "BUBBLE系列",
-    sortIndex: 120,
+    sortIndex: 150,
     soldOut: false,
   },
   {
@@ -45,7 +45,7 @@ const products = [
     price: 3500,
     imageUrl: "/products/bubble-endelise-stand.png",
     category: "BUBBLE系列",
-    sortIndex: 110,
+    sortIndex: 160,
     soldOut: false,
   },
   {
@@ -54,7 +54,7 @@ const products = [
     price: 14000,
     imageUrl: "/products/bubble-laser-ticket.png",
     category: "BUBBLE系列",
-    sortIndex: 170,
+    sortIndex: 180,
     soldOut: false,
   },
   {
@@ -63,7 +63,7 @@ const products = [
     price: 3500,
     imageUrl: "/products/fashion-endelise-winter.png",
     category: "时装系列",
-    sortIndex: 100,
+    sortIndex: 120,
     soldOut: false,
   },
   {
@@ -72,7 +72,7 @@ const products = [
     price: 3500,
     imageUrl: "/products/fashion-surtr-music.png",
     category: "时装系列",
-    sortIndex: 90,
+    sortIndex: 110,
     soldOut: false,
   },
   {
@@ -99,7 +99,7 @@ const products = [
     price: 17000,
     imageUrl: "/products/ruby-shell-card.png",
     category: "RUBY系列",
-    sortIndex: 160,
+    sortIndex: 90,
     soldOut: false,
   },
   {
@@ -156,6 +156,16 @@ const products = [
     sortIndex: 10,
     soldOut: false,
   },
+  {
+    name: "说明",
+    description: "",
+    price: 0,
+    imageUrl: "/products/notice-blank.png",
+    category: null,
+    sortIndex: 100,
+    soldOut: false,
+    notice: true,
+  },
 ];
 
 async function main() {
@@ -181,6 +191,7 @@ async function main() {
           imageUrl: product.imageUrl,
           category: product.category,
           soldOut: product.soldOut,
+          notice: "notice" in product ? Boolean(product.notice) : false,
           sortIndex: product.sortIndex,
         },
       });

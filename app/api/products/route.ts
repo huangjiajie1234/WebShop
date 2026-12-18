@@ -6,10 +6,11 @@ import { z } from "zod";
 const productSchema = z.object({
   name: z.string().min(1),
   description: z.string(),
-  price: z.number().int().positive(),
+  price: z.number().int().min(0),
   imageUrl: z.string().optional(),
   category: z.string().optional(),
   soldOut: z.boolean().optional(),
+  notice: z.boolean().optional(),
   sortIndex: z.number().int(),
 });
 

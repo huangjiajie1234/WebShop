@@ -14,6 +14,7 @@ type Product = {
   imageUrl: string | null;
   category: string | null;
   soldOut: boolean;
+  notice?: boolean;
 };
 
 export default function ProductList({
@@ -88,7 +89,7 @@ export default function ProductList({
       {visible.length === 0 ? (
         <div className="py-16 text-center text-neutral-500">这个分类还没有商品</div>
       ) : (
-        <div className="grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-6 lg:grid-cols-3">
+        <div className="grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-6">
           {visible.map((product, index) => {
             const soldOut = soldOutById[product.id] ?? product.soldOut;
             const price = priceById[product.id] ?? product.price;
@@ -108,6 +109,8 @@ export default function ProductList({
                     soldOut={soldOut}
                     className="aspect-[3/4] w-full"
                   />
+                  {product.notice ? null : (
+                  <>
                   <div className="mt-3 flex items-baseline justify-between gap-2">
                     <div className="min-w-0 text-[10px] tracking-[0.2em] text-neutral-500">
                       {product.category}
@@ -130,6 +133,8 @@ export default function ProductList({
                   >
                     {loading === product.id ? "添加中..." : soldOut ? "已售罄" : "加入购物车"}
                   </Button>
+                  </>
+                  )}
                 </article>
               </BlurFade>
             );

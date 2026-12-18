@@ -27,6 +27,7 @@ type Product = {
   imageUrl: string | null;
   category: string | null;
   soldOut: boolean;
+  notice?: boolean;
   sortIndex: number;
 };
 
@@ -53,6 +54,7 @@ export default function AdminProductList({ products }: { products: Product[] }) 
       imageUrl: formData.get("imageUrl") as string || null,
       category: formData.get("category") as string || null,
       soldOut: formData.get("soldOut") === "on",
+      notice: formData.get("notice") === "on",
       sortIndex: Number.parseInt(formData.get("sortIndex") as string, 10),
     };
 
@@ -91,6 +93,7 @@ export default function AdminProductList({ products }: { products: Product[] }) 
       imageUrl: formData.get("imageUrl") as string || null,
       category: formData.get("category") as string || null,
       soldOut: formData.get("soldOut") === "on",
+      notice: formData.get("notice") === "on",
       sortIndex: Number.parseInt(formData.get("sortIndex") as string, 10),
     };
 
@@ -198,6 +201,16 @@ export default function AdminProductList({ products }: { products: Product[] }) 
             name="category"
             defaultValue={product?.category || ""}
           />
+        </div>
+        <div className="flex items-center gap-2">
+          <input
+            type="checkbox"
+            id="notice"
+            name="notice"
+            defaultChecked={product?.notice}
+            className="rounded"
+          />
+          <Label htmlFor="notice">说明贴图</Label>
         </div>
         <div className="flex items-center gap-2">
           <input

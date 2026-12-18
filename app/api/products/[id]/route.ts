@@ -7,10 +7,11 @@ import { publishCatalogEvent } from "@/lib/catalog-events";
 const productUpdateSchema = z.object({
   name: z.string().min(1).optional(),
   description: z.string().optional(),
-  price: z.number().int().positive().optional(),
+  price: z.number().int().min(0).optional(),
   imageUrl: z.string().optional(),
   category: z.string().optional(),
   soldOut: z.boolean().optional(),
+  notice: z.boolean().optional(),
   sortIndex: z.number().int().optional(),
 });
 
