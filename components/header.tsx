@@ -51,31 +51,26 @@ export default function Header({
           />
         </Link>
 
-        <nav className="hidden flex-1 flex-col items-center justify-center gap-6 lg:flex">
-          <Link
-            href="/#shop"
-            className="text-[11px] tracking-[0.28em] text-neutral-700 [writing-mode:vertical-rl]"
-          >
-            选购
-          </Link>
-        </nav>
-
-        <div className="flex items-center gap-1 sm:gap-2 lg:flex-col lg:gap-2">
+        <div className="flex items-center gap-1 sm:gap-2 lg:mt-auto lg:flex-col lg:gap-3 lg:pb-1">
           <Link
             href="/cart"
             aria-label={`购物车 ${count} 件，合计 ${formattedTotal}`}
-            className="relative inline-flex h-11 w-11 items-center justify-center text-neutral-900 hover:bg-neutral-100 lg:w-full"
+            className="relative inline-flex h-11 w-11 items-center justify-center rounded-lg text-neutral-900 hover:bg-neutral-100 lg:h-16 lg:w-full"
           >
-            <ShoppingCart className="h-5 w-5" />
-            <span className="absolute right-1 top-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-1 text-[10px] text-paper">
+            <ShoppingCart className="h-5 w-5 lg:h-8 lg:w-8" />
+            <span className="absolute right-1 top-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-brand px-1 text-[10px] text-paper lg:right-2 lg:top-2 lg:h-5 lg:min-w-5 lg:text-xs">
               {count}
             </span>
           </Link>
 
           {session?.user ? (
             <DropdownMenu>
-              <DropdownMenuTrigger render={<Button variant="ghost" className="h-11 w-11" />}>
-                <User className="h-5 w-5" />
+              <DropdownMenuTrigger
+                render={
+                  <Button variant="ghost" className="h-11 w-11 rounded-lg lg:h-16 lg:w-full" />
+                }
+              >
+                <User className="h-5 w-5 lg:h-8 lg:w-8" />
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end">
                 <div className="max-w-56 truncate px-2 py-1.5 text-sm text-neutral-600">

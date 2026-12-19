@@ -22,12 +22,21 @@ const products = [
     soldOut: false,
   },
   {
-    name: "单人全套赠品拍立得（首发特典）",
+    name: "单人全套赠品拍立得（首发特典）左",
     description: "拍立得",
     price: 7000,
-    imageUrl: "/products/bubble-polaroid.png",
+    imageUrl: "/products/bubble-polaroid-endelise.png",
     category: "BUBBLE系列",
     sortIndex: 170,
+    soldOut: false,
+  },
+  {
+    name: "单人全套赠品拍立得（首发特典）右",
+    description: "拍立得",
+    price: 7000,
+    imageUrl: "/products/bubble-polaroid-surtr.png",
+    category: "BUBBLE系列",
+    sortIndex: 175,
     soldOut: false,
   },
   {
