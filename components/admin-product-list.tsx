@@ -222,7 +222,6 @@ export default function AdminProductList({ products }: { products: Product[] }) 
             id="description"
             name="description"
             defaultValue={product?.description}
-            required
             rows={3}
           />
         </div>
@@ -239,11 +238,12 @@ export default function AdminProductList({ products }: { products: Product[] }) 
           />
         </div>
         <div className="space-y-2">
-          <Label htmlFor="imageUrl">图片URL</Label>
+          <Label htmlFor="imageUrl">图片地址</Label>
           <Input
             id="imageUrl"
             name="imageUrl"
-            type="url"
+            type="text"
+            placeholder="/products/xxx.png"
             defaultValue={product?.imageUrl || ""}
           />
         </div>
