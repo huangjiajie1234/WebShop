@@ -5,7 +5,7 @@ import StoreFrame from "@/components/store-frame";
 import AdminProductList from "@/components/admin-product-list";
 import AdminUserList from "@/components/admin-user-list";
 import AdminSiteSettings from "@/components/admin-site-settings";
-import { canManageCatalog, canManageUsers } from "@/lib/permissions";
+import { canAccessAdmin, canManageUsers } from "@/lib/permissions";
 import { getShopSettings } from "@/lib/shop-settings";
 
 export const dynamic = "force-dynamic";
@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 export default async function AdminPage() {
   const session = await auth();
 
-  if (!session?.user || !canManageCatalog(session.user.role)) {
+  if (!session?.user || !canAccessAdmin(session.user.role)) {
     redirect("/");
   }
 
@@ -43,7 +43,11 @@ export default async function AdminPage() {
       <main className="px-4 py-6 sm:px-8 sm:py-10">
         <div className="mb-8">
           <h1 className="text-3xl font-light text-neutral-900 mb-2">管理后台</h1>
-          <p className="text-neutral-600">管理商品和库存</p>
+          <p className="text-neutral-600">
+            {canManageUsers(session.user.role)
+              ? "管理商品、站点与账号"
+              : "管理商品和库存（管理员权限）"}
+          </p>
         </div>
 
         {canManageUsers(session.user.role) && shopSettings && (

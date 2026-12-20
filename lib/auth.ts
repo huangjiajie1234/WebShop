@@ -42,7 +42,21 @@ export const authConfig: NextAuthConfig = {
         token.id = user.id;
         token.email = user.email;
         token.name = user.name;
+        return token;
       }
+
+      if (typeof token.id === "string") {
+        const dbUser = await prisma.user.findUnique({
+          where: { id: token.id },
+          select: { role: true, email: true, name: true },
+        });
+        if (dbUser) {
+          token.role = dbUser.role;
+          token.email = dbUser.email;
+          token.name = dbUser.name;
+        }
+      }
+
       return token;
     },
     async session({ session, token }) {

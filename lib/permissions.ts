@@ -1,7 +1,12 @@
 import type { UserRole } from "@prisma/client";
 
-export function canManageCatalog(role: string | undefined): boolean {
+/** 所有者、管理员均可进入管理后台 */
+export function canAccessAdmin(role: string | undefined): boolean {
   return role === "OWNER" || role === "ADMIN";
+}
+
+export function canManageCatalog(role: string | undefined): boolean {
+  return canAccessAdmin(role);
 }
 
 export function canManageUsers(role: string | undefined): boolean {
