@@ -1,6 +1,7 @@
 "use client";
 
 import { Session } from "next-auth";
+import { signOut } from "next-auth/react";
 import Link from "next/link";
 import { ShoppingCart, User, LogOut, Settings } from "lucide-react";
 import { useCart } from "@/components/cart-provider";
@@ -89,14 +90,14 @@ export default function Header({
                     <DropdownMenuSeparator />
                   </>
                 )}
-                <form action="/api/auth/signout" method="post">
-                  <DropdownMenuItem
-                    render={<button type="submit" className="w-full" />}
-                  >
-                    <LogOut className="mr-2 h-4 w-4" />
-                    退出登录
-                  </DropdownMenuItem>
-                </form>
+                <DropdownMenuItem
+                  onClick={() => {
+                    void signOut({ callbackUrl: "/" });
+                  }}
+                >
+                  <LogOut className="mr-2 h-4 w-4" />
+                  退出登录
+                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           ) : (
