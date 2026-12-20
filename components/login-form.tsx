@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { signIn } from "next-auth/react";
 import Link from "next/link";
 import StoreFrame from "@/components/store-frame";
@@ -8,6 +8,17 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { normalizeAccountId } from "@/lib/account-id";
+
+function loginErrorMessage(code: string | undefined): string {
+  switch (code) {
+    case "MissingCSRF":
+    case "Configuration":
+      return "登录状态已失效，请刷新页面后重试";
+    default:
+      return "账号或密码错误";
+  }
+}
 
 export default function LoginForm({
   registrationOpen,
@@ -16,6 +27,7 @@ export default function LoginForm({
 }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const passwordRef = useRef<HTMLInputElement>(null);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -26,11 +38,17 @@ export default function LoginForm({
 
     const form = e.currentTarget;
     const formData = new FormData(form);
-    const accountId = String(formData.get("email") ?? "").trim();
+    const accountId = normalizeAccountId(String(formData.get("email") ?? ""));
     const password = String(formData.get("password") ?? "");
 
     if (!accountId) {
       setError("请输入账号");
+      setLoading(false);
+      return;
+    }
+
+    if (password.length < 6) {
+      setError("密码至少 6 位");
       setLoading(false);
       return;
     }
@@ -40,19 +58,30 @@ export default function LoginForm({
         email: accountId,
         password,
         redirect: false,
+        callbackUrl: "/",
       });
 
-      if (!result || result.error) {
-        setError("账号或密码错误");
-        setLoading(false);
+      if (!result) {
+        setError("无法连接登录服务，请稍后重试");
+        passwordRef.current?.focus();
         return;
       }
 
-      // 整页跳转，避免重复登录时会话还停留在旧登录页状态
-      window.location.assign("/");
-    } catch (error) {
-      console.error(error);
-      setError("登录失败");
+      if (result.error) {
+        setError(loginErrorMessage(result.error));
+        if (passwordRef.current) {
+          passwordRef.current.value = "";
+        }
+        passwordRef.current?.focus();
+        return;
+      }
+
+      window.location.assign(result.url ?? "/");
+    } catch (err) {
+      console.error(err);
+      setError("登录失败，请刷新页面后重试");
+      passwordRef.current?.focus();
+    } finally {
       setLoading(false);
     }
   };
@@ -83,10 +112,12 @@ export default function LoginForm({
               <div className="space-y-2">
                 <Label htmlFor="password">密码</Label>
                 <Input
+                  ref={passwordRef}
                   id="password"
                   name="password"
                   type="password"
                   required
+                  minLength={6}
                   autoComplete="current-password"
                   placeholder="••••••••"
                 />
