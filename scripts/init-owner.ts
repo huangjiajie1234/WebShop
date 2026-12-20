@@ -40,7 +40,27 @@ async function main() {
     },
   });
 
-  console.log(`已创建管理员账户: ${email}`);
+  console.log(`已创建所有者账户: ${email}`);
+
+  const extraEmails = (process.env.OWNER_EMAILS ?? "")
+    .split(",")
+    .map((item) => item.trim())
+    .filter((item) => item && item !== email);
+
+  for (const extra of extraEmails) {
+    const other = await prisma.user.findUnique({ where: { email: extra } });
+    if (!other) {
+      console.warn(`未找到用户，已跳过: ${extra}`);
+      continue;
+    }
+    if (other.role !== "OWNER") {
+      await prisma.user.update({
+        where: { email: extra },
+        data: { role: "OWNER" },
+      });
+      console.log(`已设为所有者: ${extra}`);
+    }
+  }
 }
 
 main()

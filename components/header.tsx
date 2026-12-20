@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 import PreviewNotice from "@/components/preview-notice";
+import { canManageCatalog } from "@/lib/permissions";
 
 export default function Header({
   session,
@@ -77,7 +78,7 @@ export default function Header({
                   {session.user.email}
                 </div>
                 <DropdownMenuSeparator />
-                {session.user.role === "OWNER" && (
+                {canManageCatalog(session.user.role) && (
                   <>
                     <Link href="/admin">
                       <DropdownMenuItem>

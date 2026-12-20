@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import { auth } from "@/lib/auth";
 import { z } from "zod";
+import { canManageCatalog } from "@/lib/permissions";
 
 const productSchema = z.object({
   name: z.string().min(1),
@@ -32,7 +33,7 @@ export async function GET() {
 export async function POST(request: Request) {
   try {
     const session = await auth();
-    if (!session?.user || session.user.role !== "OWNER") {
+    if (!session?.user || !canManageCatalog(session.user.role)) {
       return NextResponse.json(
         { error: "无权限" },
         { status: 403 }

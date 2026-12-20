@@ -3,6 +3,7 @@ import { prisma } from "@/lib/db";
 import { auth } from "@/lib/auth";
 import { z } from "zod";
 import { publishCatalogEvent } from "@/lib/catalog-events";
+import { canManageCatalog } from "@/lib/permissions";
 
 const productUpdateSchema = z.object({
   name: z.string().min(1).optional(),
@@ -48,7 +49,7 @@ export async function PATCH(
 ) {
   try {
     const session = await auth();
-    if (!session?.user || session.user.role !== "OWNER") {
+    if (!session?.user || !canManageCatalog(session.user.role)) {
       return NextResponse.json(
         { error: "无权限" },
         { status: 403 }
@@ -94,7 +95,7 @@ export async function DELETE(
 ) {
   try {
     const session = await auth();
-    if (!session?.user || session.user.role !== "OWNER") {
+    if (!session?.user || !canManageCatalog(session.user.role)) {
       return NextResponse.json(
         { error: "无权限" },
         { status: 403 }

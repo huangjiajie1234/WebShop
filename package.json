@@ -13,6 +13,7 @@
     "db:push": "prisma db push",
     "db:seed": "tsx scripts/seed.ts",
     "init:owner": "tsx scripts/init-owner.ts",
+    "owners:sync": "tsx scripts/sync-owners.ts",
     "test:integration": "tsx __tests__/integration.test.ts",
     "test:auth": "tsx __tests__/auth-http.test.ts",
     "test:images": "tsx __tests__/image-rendering.test.ts"
