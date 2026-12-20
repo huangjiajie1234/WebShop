@@ -36,7 +36,7 @@ export default function LoginForm({
       });
 
       if (result?.error) {
-        setError("邮箱或密码错误");
+        setError("账号或密码错误");
         setLoading(false);
         return;
       }
@@ -61,13 +61,16 @@ export default function LoginForm({
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="email">邮箱</Label>
+                <Label htmlFor="email">账号</Label>
                 <Input
                   id="email"
                   name="email"
-                  type="email"
+                  type="text"
                   required
-                  placeholder="your@email.com"
+                  minLength={2}
+                  maxLength={64}
+                  autoComplete="username"
+                  placeholder="邮箱或自定义 ID"
                 />
               </div>
               <div className="space-y-2">

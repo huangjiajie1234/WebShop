@@ -77,13 +77,16 @@ export default function RegisterForm({
                   <Input id="name" name="name" type="text" placeholder="您的姓名" />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="email">邮箱</Label>
+                  <Label htmlFor="email">账号</Label>
                   <Input
                     id="email"
                     name="email"
-                    type="email"
+                    type="text"
                     required
-                    placeholder="your@email.com"
+                    minLength={2}
+                    maxLength={64}
+                    autoComplete="username"
+                    placeholder="邮箱或自定义 ID，不可含空格"
                   />
                 </div>
                 <div className="space-y-2">

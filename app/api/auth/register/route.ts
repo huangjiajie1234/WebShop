@@ -3,10 +3,9 @@ import { prisma } from "@/lib/db";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
 import { isRegistrationOpen } from "@/lib/shop-settings";
+import { credentialsSchema } from "@/lib/account-id";
 
-const registerSchema = z.object({
-  email: z.string().email(),
-  password: z.string().min(6),
+const registerSchema = credentialsSchema.extend({
   name: z.string().optional(),
 });
 
@@ -26,15 +25,15 @@ export async function POST(request: Request) {
       );
     }
 
-    const { email, password, name } = parsed.data;
+    const { email: accountId, password, name } = parsed.data;
 
     const existingUser = await prisma.user.findUnique({
-      where: { email },
+      where: { email: accountId },
     });
 
     if (existingUser) {
       return NextResponse.json(
-        { error: "该邮箱已被注册" },
+        { error: "该账号已被注册" },
         { status: 400 }
       );
     }
@@ -43,7 +42,7 @@ export async function POST(request: Request) {
 
     const user = await prisma.user.create({
       data: {
-        email,
+        email: accountId,
         password: hashedPassword,
         name,
         role: "USER",

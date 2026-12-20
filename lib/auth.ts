@@ -2,28 +2,23 @@ import NextAuth, { NextAuthConfig } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import { prisma } from "./db";
 import bcrypt from "bcryptjs";
-import { z } from "zod";
-
-const loginSchema = z.object({
-  email: z.string().email(),
-  password: z.string().min(6),
-});
+import { credentialsSchema } from "./account-id";
 
 export const authConfig: NextAuthConfig = {
   trustHost: true,
   providers: [
     Credentials({
       credentials: {
-        email: { label: "邮箱", type: "email" },
+        email: { label: "账号", type: "text" },
         password: { label: "密码", type: "password" },
       },
       async authorize(credentials) {
-        const parsed = loginSchema.safeParse(credentials);
+        const parsed = credentialsSchema.safeParse(credentials);
         if (!parsed.success) return null;
 
-        const { email, password } = parsed.data;
+        const { email: accountId, password } = parsed.data;
         const user = await prisma.user.findUnique({
-          where: { email },
+          where: { email: accountId },
         });
 
         if (!user) return null;
