@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
+import { isRegistrationOpen } from "@/lib/shop-settings";
 
 const registerSchema = z.object({
   email: z.string().email(),
@@ -11,6 +12,10 @@ const registerSchema = z.object({
 
 export async function POST(request: Request) {
   try {
+    if (!(await isRegistrationOpen())) {
+      return NextResponse.json({ error: "当前未开放注册" }, { status: 403 });
+    }
+
     const body = await request.json();
     const parsed = registerSchema.safeParse(body);
 

@@ -1,12 +1,11 @@
 import { NextResponse } from "next/server";
-import { UserRole } from "@prisma/client";
 import { z } from "zod";
 import { prisma } from "@/lib/db";
 import { auth } from "@/lib/auth";
 import { canManageUsers } from "@/lib/permissions";
 
 const updateRoleSchema = z.object({
-  role: z.nativeEnum(UserRole),
+  role: z.enum(["USER", "ADMIN"]),
 });
 
 export async function PATCH(
@@ -31,14 +30,11 @@ export async function PATCH(
       return NextResponse.json({ error: "用户不存在" }, { status: 404 });
     }
 
-    if (target.role === "OWNER" && parsed.data.role !== "OWNER") {
-      const ownerCount = await prisma.user.count({ where: { role: "OWNER" } });
-      if (ownerCount <= 1) {
-        return NextResponse.json(
-          { error: "至少保留一个所有者账号" },
-          { status: 400 }
-        );
-      }
+    if (target.role === "OWNER") {
+      return NextResponse.json(
+        { error: "不能修改所有者账号权限" },
+        { status: 400 }
+      );
     }
 
     const user = await prisma.user.update({

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import type { UserRole } from "@prisma/client";
 import { Card, CardContent } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
-import { roleLabels } from "@/lib/permissions";
+import { ownerAssignableRoles, roleLabels } from "@/lib/permissions";
 
 type UserRow = {
   id: string;
@@ -25,7 +25,7 @@ export default function AdminUserList({
   const router = useRouter();
   const [loadingId, setLoadingId] = useState<string | null>(null);
 
-  const updateRole = async (id: string, role: UserRole) => {
+  const updateRole = async (id: string, role: "USER" | "ADMIN") => {
     setLoadingId(id);
     try {
       const response = await fetch(`/api/users/${id}`, {
@@ -50,7 +50,7 @@ export default function AdminUserList({
   return (
     <div className="space-y-4">
       <p className="text-sm text-neutral-600">
-        管理员可管理商品；所有者还可分配权限。权限变更后需重新登录生效。
+        所有者可将他人设为普通用户或管理员，不能授予或修改所有者权限。变更后需重新登录生效。
       </p>
       <div className="space-y-3">
         {users.map((user) => (
@@ -70,22 +70,26 @@ export default function AdminUserList({
                 <Label htmlFor={`role-${user.id}`} className="text-sm text-neutral-500">
                   权限
                 </Label>
-                <select
-                  id={`role-${user.id}`}
-                  className="h-9 rounded-lg border border-input bg-transparent px-2.5 text-sm"
-                  value={user.role}
-                  disabled={loadingId === user.id}
-                  onChange={(event) => {
-                    const role = event.target.value as UserRole;
-                    void updateRole(user.id, role);
-                  }}
-                >
-                  {(Object.keys(roleLabels) as UserRole[]).map((role) => (
-                    <option key={role} value={role}>
-                      {roleLabels[role]}
-                    </option>
-                  ))}
-                </select>
+                {user.role === "OWNER" ? (
+                  <span className="text-sm text-neutral-900">{roleLabels.OWNER}</span>
+                ) : (
+                  <select
+                    id={`role-${user.id}`}
+                    className="h-9 rounded-lg border border-input bg-transparent px-2.5 text-sm"
+                    value={user.role}
+                    disabled={loadingId === user.id}
+                    onChange={(event) => {
+                      const role = event.target.value as "USER" | "ADMIN";
+                      void updateRole(user.id, role);
+                    }}
+                  >
+                    {ownerAssignableRoles.map((role) => (
+                      <option key={role} value={role}>
+                        {roleLabels[role]}
+                      </option>
+                    ))}
+                  </select>
+                )}
               </div>
             </CardContent>
           </Card>

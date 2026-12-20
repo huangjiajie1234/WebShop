@@ -4,7 +4,9 @@ import { prisma } from "@/lib/db";
 import StoreFrame from "@/components/store-frame";
 import AdminProductList from "@/components/admin-product-list";
 import AdminUserList from "@/components/admin-user-list";
+import AdminSiteSettings from "@/components/admin-site-settings";
 import { canManageCatalog, canManageUsers } from "@/lib/permissions";
+import { getShopSettings } from "@/lib/shop-settings";
 
 export const dynamic = "force-dynamic";
 
@@ -18,6 +20,10 @@ export default async function AdminPage() {
   const products = await prisma.product.findMany({
     orderBy: { sortIndex: "asc" },
   });
+
+  const shopSettings = canManageUsers(session.user.role)
+    ? await getShopSettings()
+    : null;
 
   const users = canManageUsers(session.user.role)
     ? await prisma.user.findMany({
@@ -40,9 +46,12 @@ export default async function AdminPage() {
           <p className="text-neutral-600">管理商品和库存</p>
         </div>
 
-        {canManageUsers(session.user.role) && users.length > 0 && (
+        {canManageUsers(session.user.role) && shopSettings && (
           <section className="mb-10">
-            <h2 className="mb-4 text-xl font-medium text-neutral-900">账号与权限</h2>
+            <h2 className="mb-4 text-xl font-medium text-neutral-900">站点与账号</h2>
+            <div className="mb-6">
+              <AdminSiteSettings registrationOpen={shopSettings.registrationOpen} />
+            </div>
             <AdminUserList
               users={users.map((user) => ({
                 ...user,

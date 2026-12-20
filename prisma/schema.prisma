@@ -25,6 +25,14 @@ enum UserRole {
   OWNER
 }
 
+model ShopSettings {
+  id               String   @id @default("default")
+  registrationOpen Boolean  @default(true)
+  updatedAt        DateTime @updatedAt
+
+  @@map("shop_settings")
+}
+
 model Product {
   id          String    @id @default(cuid())
   name        String

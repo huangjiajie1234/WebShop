@@ -14,4 +14,5 @@ export const roleLabels: Record<UserRole, string> = {
   OWNER: "所有者",
 };
 
-export const assignableRoles: UserRole[] = ["USER", "ADMIN", "OWNER"];
+/** 所有者给他人分配权限时，最高只能设为管理员 */
+export const ownerAssignableRoles: UserRole[] = ["USER", "ADMIN"];
