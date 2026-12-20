@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { signIn } from "next-auth/react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import StoreFrame from "@/components/store-frame";
 import { Button } from "@/components/ui/button";
@@ -15,34 +14,42 @@ export default function LoginForm({
 }: {
   registrationOpen: boolean;
 }) {
-  const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (loading) return;
+
     setLoading(true);
     setError("");
 
-    const formData = new FormData(e.currentTarget);
-    const email = formData.get("email") as string;
-    const password = formData.get("password") as string;
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+    const accountId = String(formData.get("email") ?? "").trim();
+    const password = String(formData.get("password") ?? "");
+
+    if (!accountId) {
+      setError("请输入账号");
+      setLoading(false);
+      return;
+    }
 
     try {
       const result = await signIn("credentials", {
-        email,
+        email: accountId,
         password,
         redirect: false,
       });
 
-      if (result?.error) {
+      if (!result || result.error) {
         setError("账号或密码错误");
         setLoading(false);
         return;
       }
 
-      router.push("/");
-      router.refresh();
+      // 整页跳转，避免重复登录时会话还停留在旧登录页状态
+      window.location.assign("/");
     } catch (error) {
       console.error(error);
       setError("登录失败");
@@ -80,6 +87,7 @@ export default function LoginForm({
                   name="password"
                   type="password"
                   required
+                  autoComplete="current-password"
                   placeholder="••••••••"
                 />
               </div>
